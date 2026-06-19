@@ -1,0 +1,20 @@
+# 大型数据文件（不上传 GitHub）
+data/downloads/
+data/processed/
+data/logs/*.log
+
+# 浏览器状态（通过 GitHub Actions cache 管理）
+data/browser_state/persistent/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+
+# 临时文件
+*.tmp
+temp/
+
+# IDE
+.vscode/
+.idea/

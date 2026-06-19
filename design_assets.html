@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+/* ============================================
+   宠物星球 - 抖音头像 & 背景设计
+   ============================================ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; }
+
+/* ========================================== */
+/*  PART 1: 头像 400x400                       */
+/* ========================================== */
+.avatar-wrapper {
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 90%);
+}
+
+.avatar-wrapper::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255,255,255,0.3) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(255,200,100,0.25) 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(255,155,100,0.15) 0%, transparent 60%);
+  z-index: 1;
+}
+
+.avatar-wrapper::after {
+  content: '';
+  position: absolute; inset: 8px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.15);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.planet {
+  position: absolute;
+  width: 180px; height: 180px;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -55%);
+  background:
+    radial-gradient(circle at 35% 35%, #fff8f0 0%, #ffe0c0 15%, #ffb347 45%, #e8752a 70%, #c44515 100%);
+  border-radius: 50%;
+  z-index: 2;
+  box-shadow:
+    inset -8px -8px 20px rgba(0,0,0,0.2),
+    inset 10px 10px 30px rgba(255,255,255,0.3),
+    0 0 60px rgba(255,150,50,0.4),
+    0 0 120px rgba(255,120,30,0.2);
+}
+
+.ring {
+  position: absolute;
+  width: 230px; height: 55px;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -60%) rotateX(75deg);
+  border-radius: 50%;
+  border: 2.5px solid rgba(255,255,255,0.25);
+  z-index: 0;
+  box-shadow: 0 0 20px rgba(255,200,150,0.3);
+}
+
+.paw-print {
+  position: absolute;
+  z-index: 4;
+}
+
+.paw-main {
+  position: absolute;
+  width: 44px; height: 36px;
+  background: rgba(255,255,255,0.85);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  top: 95px; left: 74px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.paw-toe {
+  position: absolute;
+  width: 16px; height: 20px;
+  background: rgba(255,255,255,0.85);
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+.paw-toe:nth-child(1) { top: 68px; left: 58px; transform: rotate(-25deg); }
+.paw-toe:nth-child(2) { top: 60px; left: 78px; transform: rotate(-8deg); }
+.paw-toe:nth-child(3) { top: 62px; left: 98px; transform: rotate(10deg); }
+.paw-toe:nth-child(4) { top: 72px; left: 114px; transform: rotate(28deg); }
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  z-index: 3;
+}
+
+.avatar-text {
+  position: absolute;
+  bottom: 55px;
+  width: 100%;
+  text-align: center;
+  z-index: 5;
+  font-size: 28px;
+  font-weight: 900;
+  color: white;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  letter-spacing: 4px;
+}
+
+
+/* ========================================== */
+/*  PART 2: 背景 Banner 1125x633 (横版)       */
+/* ========================================== */
+.bg-wrapper {
+  width: 1125px; height: 633px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, #0a0a2e 0%, #151040 20%, #1a0f42 40%, #121034 65%, #080820 100%);
+}
+
+/* 星云 */
+.nebula {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+}
+.nebula-1 { width: 500px; height: 300px; top: -50px; left: -80px;
+  background: radial-gradient(circle, #764ba2 0%, #667eea 40%, transparent 70%); opacity: 0.4; }
+.nebula-2 { width: 400px; height: 250px; top: 100px; right: 200px;
+  background: radial-gradient(circle, #ff8c42 0%, #ff5e7a 40%, transparent 70%); opacity: 0.35; }
+.nebula-3 { width: 550px; height: 300px; bottom: -100px; right: -100px;
+  background: radial-gradient(circle, #c44dff 0%, #667eea 40%, transparent 70%); opacity: 0.3; }
+
+/* 星星 */
+.star-dot {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+}
+
+/* 右侧文字区（避开抖音左侧头像） */
+.right-content {
+  position: absolute;
+  right: 80px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  text-align: right;
+}
+
+.main-title {
+  font-size: 96px;
+  font-weight: 900;
+  background: linear-gradient(180deg, #ffffff 0%, #ffd4a3 60%, #ff9a4d 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 12px;
+  line-height: 1.2;
+  filter: drop-shadow(0 0 30px rgba(255,150,50,0.4));
+}
+
+.subtitle {
+  font-size: 32px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.65);
+  letter-spacing: 6px;
+  margin-top: 8px;
+}
+
+.tagline {
+  margin-top: 20px;
+  font-size: 22px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 3px;
+}
+
+/* 左侧星球区 */
+.planet-area {
+  position: absolute;
+  left: 110px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+}
+
+.glow {
+  position: absolute;
+  width: 320px; height: 320px;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,150,50,0.3) 0%, rgba(200,100,200,0.12) 40%, transparent 70%);
+  filter: blur(35px);
+}
+
+.main-planet {
+  position: relative;
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 38% 32%, #fff5e6 0%, #ffd4a3 12%, #ff9a4d 30%, #e8652a 55%, #b83815 80%, #6e1908 100%);
+  box-shadow:
+    0 0 80px rgba(255,140,40,0.45),
+    0 0 150px rgba(255,100,30,0.2),
+    inset -10px -10px 25px rgba(0,0,0,0.25),
+    inset 12px 12px 35px rgba(255,255,255,0.2);
+  z-index: 2;
+}
+
+.main-planet::after {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.1);
+}
+
+/* 爪印在星球上 */
+.paw-on-planet {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+}
+
+.paw-toes-row {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 6px;
+}
+
+.paw-toe-big {
+  width: 24px; height: 30px;
+  background: rgba(255,255,255,0.7);
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.paw-toe-big:nth-child(1) { transform: rotate(-20deg) translateY(-4px); }
+.paw-toe-big:nth-child(2) { transform: translateY(-12px); }
+.paw-toe-big:nth-child(3) { transform: rotate(20deg) translateY(-4px); }
+
+.paw-pad-big {
+  width: 80px; height: 64px;
+  background: rgba(255,255,255,0.7);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  margin: 0 auto;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+}
+
+/* 光环 */
+.planet-ring-bg {
+  position: absolute;
+  width: 330px; height: 70px;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) rotateX(78deg);
+  border-radius: 50%;
+  border: 3px solid rgba(255,255,255,0.12);
+  box-shadow: 0 0 25px rgba(255,200,150,0.15);
+  z-index: 1;
+}
+
+/* 小爪印装饰 */
+.deco-paw {
+  position: absolute;
+  z-index: 3;
+}
+.deco-paw-toe {
+  position: absolute;
+  width: 8px; height: 10px;
+  background: rgba(255,255,255,0.25);
+  border-radius: 50%;
+}
+.deco-paw-pad {
+  position: absolute;
+  width: 18px; height: 15px;
+  background: rgba(255,255,255,0.25);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+
+/* 流星 */
+.shooting-star {
+  position: absolute;
+  width: 2px; height: 2px;
+  background: white;
+  border-radius: 50%;
+  z-index: 3;
+}
+.shooting-star::after {
+  content: '';
+  position: absolute;
+  width: 50px; height: 1px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.7), transparent);
+  top: 0; left: -50px;
+  transform: rotate(-30deg);
+}
+
+/* 底部标语条 */
+.bottom-bar {
+  position: absolute;
+  bottom: 30px;
+  width: 100%;
+  text-align: center;
+  z-index: 8;
+}
+.bottom-text {
+  font-size: 22px;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 6px;
+}
+.bottom-emoji { font-size: 24px; margin: 0 6px; }
+</style>
+</head>
+<body>
+
+<!-- ====== 头像 400x400 ====== -->
+<div class="avatar-wrapper">
+  <div class="planet"></div>
+  <div class="ring"></div>
+  <div class="paw-print">
+    <div class="paw-main"></div>
+    <div class="paw-toe"></div>
+    <div class="paw-toe"></div>
+    <div class="paw-toe"></div>
+    <div class="paw-toe"></div>
+  </div>
+  <div class="star" style="width:5px;height:5px;top:50px;left:60px;"></div>
+  <div class="star" style="width:3px;height:3px;top:80px;left:310px;"></div>
+  <div class="star" style="width:4px;height:4px;top:300px;left:50px;"></div>
+  <div class="star" style="width:3px;height:3px;top:280px;left:330px;"></div>
+  <div class="star" style="width:4px;height:4px;top:140px;left:340px;"></div>
+  <div class="star" style="width:6px;height:6px;top:250px;left:30px;"></div>
+  <div class="avatar-text">宠物星球</div>
+</div>
+
+<!-- ====== 背景 Banner 1125×633 (横版) ====== -->
+<div class="bg-wrapper">
+  <!-- 星云 -->
+  <div class="nebula nebula-1"></div>
+  <div class="nebula nebula-2"></div>
+  <div class="nebula nebula-3"></div>
+
+  <!-- 星星 -->
+  <div class="star-dot" style="width:3px;height:3px;top:45px;left:180px;opacity:0.8"></div>
+  <div class="star-dot" style="width:2px;height:2px;top:80px;left:350px;opacity:0.6"></div>
+  <div class="star-dot" style="width:4px;height:4px;top:120px;left:520px;opacity:0.7"></div>
+  <div class="star-dot" style="width:2px;height:2px;top:200px;left:750px;opacity:0.5"></div>
+  <div class="star-dot" style="width:3px;height:3px;top:60px;left:900px;opacity:0.7"></div>
+  <div class="star-dot" style="width:2px;height:2px;top:300px;left:150px;opacity:0.5"></div>
+  <div class="star-dot" style="width:3px;height:3px;top:400px;left:380px;opacity:0.6"></div>
+  <div class="star-dot" style="width:5px;height:5px;top:350px;left:80px;opacity:0.8"></div>
+  <div class="star-dot" style="width:2px;height:2px;top:500px;left:600px;opacity:0.5"></div>
+  <div class="star-dot" style="width:3px;height:3px;top:550px;left:850px;opacity:0.6"></div>
+  <div class="star-dot" style="width:2px;height:2px;top:250px;left:1000px;opacity:0.5"></div>
+  <div class="star-dot" style="width:4px;height:4px;top:150px;left:680px;opacity:0.7"></div>
+
+  <!-- 流星 -->
+  <div class="shooting-star" style="top:80px;left:620px;"></div>
+  <div class="shooting-star" style="top:200px;left:900px;opacity:0.6"></div>
+
+  <!-- 左侧星球 -->
+  <div class="planet-area">
+    <div class="glow"></div>
+    <div class="planet-ring-bg"></div>
+    <div class="main-planet">
+      <div class="paw-on-planet">
+        <div class="paw-toes-row">
+          <div class="paw-toe-big"></div>
+          <div class="paw-toe-big"></div>
+          <div class="paw-toe-big"></div>
+        </div>
+        <div class="paw-pad-big"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 右侧文字 -->
+  <div class="right-content">
+    <div class="main-title">宠物星球</div>
+    <div class="subtitle">每天治愈你的小宇宙</div>
+    <div class="tagline">🐱 每日更新可爱萌宠 · 关注不迷路 🐶</div>
+  </div>
+
+  <!-- 底部装饰小爪印 -->
+  <div class="deco-paw" style="bottom:80px;left:200px;">
+    <div class="deco-paw-toe" style="top:-8px;left:-2px;transform:rotate(-15deg)"></div>
+    <div class="deco-paw-toe" style="top:-12px;left:5px;"></div>
+    <div class="deco-paw-toe" style="top:-8px;left:12px;transform:rotate(15deg)"></div>
+    <div class="deco-paw-pad" style="top:2px;left:-1px;"></div>
+  </div>
+  <div class="deco-paw" style="bottom:100px;left:260px;opacity:0.5;">
+    <div class="deco-paw-toe" style="top:-8px;left:-2px;transform:rotate(-15deg)"></div>
+    <div class="deco-paw-toe" style="top:-12px;left:5px;"></div>
+    <div class="deco-paw-toe" style="top:-8px;left:12px;transform:rotate(15deg)"></div>
+    <div class="deco-paw-pad" style="top:2px;left:-1px;"></div>
+  </div>
+
+  <!-- 底部文字 -->
+  <div class="bottom-bar">
+    <span class="bottom-emoji">🐾</span>
+    <span class="bottom-text">PET PLANET</span>
+    <span class="bottom-emoji">🐾</span>
+  </div>
+</div>
+
+</body>
+</html>

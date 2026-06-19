@@ -1,0 +1,7 @@
+yt-dlp>=2024.0.0
+playwright>=1.40.0
+pillow>=10.0.0
+opencv-python>=4.8.0
+pyyaml>=6.0
+imagehash>=4.3.0
+scenedetect>=0.6.0

@@ -1,0 +1,173 @@
+# ============================================================
+# 宠物星球 - 抖音自动化运营配置（v2 数据驱动版）
+# ============================================================
+
+# --- 账号信息 ---
+account:
+  name: "宠物星球"
+  watermark: "宠物星球"
+  bio: "🌍 宠物星球 | 每天3条治愈萌宠，专治各种不开心 🐱"
+  creator_url: "https://creator.douyin.com/creator-micro/content/upload"
+
+# --- 每日发布计划（晚高峰黄金时段）---
+schedule:
+  posts_per_day: 3
+  posts_per_day_weekend: 5
+  min_interval_minutes: 20               # 发布间隔（分钟）
+  times:
+    golden1: "19:07"                     # 晚高峰第一波
+    golden2: "20:23"                     # 黄金时段续流
+    golden3: "21:37"                     # 睡前刷手机高峰
+    extra1: "18:07"                      # 周末加更
+    extra2: "22:13"                      # 周末加更
+
+# --- 内容类型配比（数据驱动：技能展示已验证爆款）---
+content_mix:
+  weekday:
+    - 技能展示                           # 60% - 已验证 1.1w 播放爆款方向
+    - 人类反应                           # 25% - 第二梯队
+    - 技能展示
+    - 人类反应
+    - 治愈逆袭                           # 15% - 探索方向
+  weekend:
+    - 技能展示
+    - 人类反应
+    - 技能展示
+    - 治愈逆袭
+    - 技能展示
+    - 反差反转
+    - 人类反应
+
+# --- 搜索关键词（按类型 + 高清优先）---
+keywords:
+  反差反转:
+    - "pet plot twist shorts"
+    - "unexpected animal behavior shorts"
+    - "funny pet surprise ending"
+    - "pet vs owner funny twist"
+
+  人类反应:
+    - "owner reaction to pet shorts"
+    - "pet prank owner funny"
+    - "dog scared owner reaction"
+    - "pet surprised owner hilarious"
+    - "first time puppy owner reaction"
+
+  技能展示:
+    - "smart dog tricks shorts"
+    - "intelligent animal shorts"
+    - "genius pet viral"
+    - "animal intelligence amazing"
+    - "dog talking buttons smart"
+    - "cat opens door smart"
+
+  翻车合集:
+    - "cat fail compilation shorts"
+    - "dog fail funny shorts"
+    - "animals being derps shorts"
+    - "pet fails hilarious shorts"
+
+  跨物种友情:
+    - "unlikely animal friends shorts"
+    - "cat and dog best friends"
+    - "interspecies friendship cute"
+
+  治愈逆袭:
+    - "rescue dog transformation shorts"
+    - "animal rescue happy ending shorts"
+    - "before after rescue pet"
+    - "disabled pet recovery"
+
+# --- 下载源配置 ---
+sources:
+  youtube_shorts: true
+  reddit: false                          # Reddit 暂不可用
+  tiktok: false                          # TikTok 暂不可用
+  max_downloads_per_run: 15
+  min_duration: 5
+  max_duration: 60
+
+# --- 视频处理参数 ---
+processor:
+  output_resolution: "1080x1920"
+  output_fps: 30
+  output_codec: "libx264"
+  output_bitrate: "10M"                  # 提高码率到 10M
+  speed_range: [0.96, 1.04]             # 更小幅变速
+  brightness_range: [2, 6]
+  contrast_range: [3, 8]
+  saturation_range: [5, 12]
+  mirror_probability: 0.5
+
+# --- 字幕配置 ---
+subtitle:
+  font_size_large: 48
+  font_size_normal: 32
+  font_color: "white"
+  highlight_color: "yellow"
+  max_chars_per_line: 8
+  hook_words:
+    - "翻车"
+    - "惊了"
+    - "打脸"
+    - "破防"
+    - "居然"
+    - "离谱"
+    - "报警"
+    - "绝了"
+    - "懵了"
+    - "吓傻"
+
+# --- 标题模板（v2：加互动引导）---
+title_templates:
+  技能展示:
+    - "这智商是真实存在的吗？！🤯 你家宠物有这个水平算我输 #萌宠 #聪明动物 评论区说说你见过最聪明的动物"
+    - "看完了我怀疑我家狗是假的…这也太聪明了 #宠物成精 #技能展示 双击给毛孩子点个赞 ❤️"
+    - "看完第7秒我跪了！这是狗还是人？#聪明宠物 #萌宠 你觉得它能打几分？"
+  人类反应:
+    - "铲屎官当场破防！！！🤣 你们感受下这表情变化 #萌宠 #搞笑 你家主子也这样对你吗？"
+    - "养宠物前 vs 养宠物后，这变化也太真实了 😂 #铲屎官的日常 #搞笑宠物 评论区晒出你家的"
+    - "主人：我到底养了个什么东西？！🤣 #萌宠 #搞笑 真是一个敢养一个敢拆"
+  治愈逆袭:
+    - "从绝望到希望，看哭了 🥹 它的一生就这样被改变了 #流浪动物 #治愈 点个赞为它加油"
+    - "当初没人要的它，现在活成了光 ❤️ #动物救援 #治愈 你的一个赞就是一份力量"
+  反差反转:
+    - "这结局我看了三遍都不敢信！👀 #萌宠 #反转 你猜到了吗？评论区说说"
+    - "前面淡定后面狼狈，笑不活了 🤣 #宠物翻车 #反差萌 看到最后别忘了点赞"
+  翻车合集:
+    - "今日份快乐源泉！笑到肚子疼 😂 #搞笑动物 #萌宠 哪个最搞笑告诉我"
+    - "没有一个动作是多余的！这猫是来搞笑的吧 🤣 #猫咪翻车 #搞笑 收藏起来不开心就看"
+  跨物种友情:
+    - "这才是真正的友谊吧 🥹 两个不同世界的生命走到了一起 #跨物种友情 #治愈 点个赞传递温暖"
+
+# --- 评论区自动回复 ---
+comment_reply:
+  max_replies_per_run: 30
+  enabled: true
+  rules:
+    - keywords: ["可爱", "萌", "好乖"]
+      replies:
+        - "谢谢喜欢！明天还有更可爱的 😍 关注不迷路~"
+    - keywords: ["什么品种", "这是什么"]
+      replies:
+        - "关注我每天看更多可爱小动物，答案在评论区～ 🐱"
+    - keywords: ["哈哈哈", "笑死", "好笑"]
+      replies:
+        - "铲屎官的快乐就是这么简单 😂 关注我看更多～"
+    - keywords: ["聪明", "智商", "厉害"]
+      replies:
+        - "动物比我们想象的聪明多了！关注我看更多 🤯"
+    - keywords: ["关注", "已关注"]
+      replies:
+        - "谢谢关注！每天 3 条治愈萌宠等你 🐾"
+  default_replies:
+    - "每天更新可爱小动物，记得关注不迷路~ 🐱"
+    - "评论区说说你家主子也这样吗？ 🐾"
+    - "喜欢的话双击一下吧～明天还有更精彩的 😍"
+
+# --- 日志配置 ---
+logging:
+  level: "INFO"
+  file: "data/logs/auto_pet.log"
+  max_size_mb: 10
+  backup_count: 5

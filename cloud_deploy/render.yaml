@@ -1,0 +1,32 @@
+# Render.com 部署配置
+# 免费额度: 750小时/月，适合配合 GitHub Actions 定时触发
+
+services:
+  - type: cron
+    name: pet-auto-daily
+    runtime: docker
+    schedule: "7 11 * * *"  # UTC 11:07 = 北京时间 19:07
+    dockerfilePath: ./cloud_deploy/Dockerfile
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: TZ
+        value: "Asia/Shanghai"
+
+  - type: cron
+    name: pet-auto-evening
+    runtime: docker
+    schedule: "23 12 * * *"  # UTC 12:23 = 北京时间 20:23
+    dockerfilePath: ./cloud_deploy/Dockerfile
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+
+  - type: cron
+    name: pet-auto-night
+    runtime: docker
+    schedule: "37 13 * * *"  # UTC 13:37 = 北京时间 21:37
+    dockerfilePath: ./cloud_deploy/Dockerfile
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
